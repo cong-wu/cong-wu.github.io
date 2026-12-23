@@ -42,6 +42,7 @@
         --page-soft: #f0f5f7;
         --page-surface: #fff;
         --page-muted: #5c6973;
+        --nav-offset: 90px;
       }
       html { scroll-behavior: smooth; }
       body { margin: 0; padding: 40px 28px; line-height: 1.65; font-size: 16px; }
@@ -54,10 +55,10 @@
       .social-icons { margin: 14px 0 0; }
       .wrapper > section { float: none; width: auto; min-width: 0; padding: 0 0 35px; margin: 0; border: 0; }
       .wrapper > footer { display: none; }
-      .page-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; border-bottom: 1px solid var(--page-line); padding: 8px 0 13px; margin-bottom: 26px; font-size: 15px; }
+      .page-nav { position: sticky; top: 0; z-index: 20; background: var(--page-surface); display: flex; flex-wrap: wrap; gap: 6px 20px; border-bottom: 1px solid var(--page-line); padding: 8px 0 13px; margin-bottom: 26px; font-size: 15px; }
       .page-nav a { color: var(--page-accent); font-weight: 600; }
       .page-nav a:hover, .page-nav a:focus-visible { text-decoration: underline; }
-      .wrapper > section h2 { font-size: 25px; line-height: 1.3; margin: 30px 0 13px; scroll-margin-top: 24px; }
+      .wrapper > section h2 { font-size: 25px; line-height: 1.3; margin: 30px 0 13px; scroll-margin-top: var(--nav-offset); }
       .wrapper > section h2:first-of-type { margin-top: 0; }
       .wrapper > section p { margin: 0 0 16px; }
       .wrapper > section ul { padding-left: 22px; margin: 0 0 18px; }
@@ -89,6 +90,7 @@
       }
       {% endif %}
       @media screen and (max-width: 900px) {
+        :root { --nav-offset: 120px; }
         body { padding: 26px 22px; font-size: 16px; }
         div.wrapper { grid-template-columns: 1fr; gap: 24px; max-width: 740px; }
         .wrapper > header { padding: 0; }
@@ -197,6 +199,17 @@
     <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top" hidden>↑</a>
     <script>
       (function () {
+        var navigation = document.querySelector('.page-nav');
+        if (navigation) {
+          function updateNavOffset() {
+            document.documentElement.style.setProperty('--nav-offset', (navigation.offsetHeight + 18) + 'px');
+          }
+          updateNavOffset();
+          window.addEventListener('resize', updateNavOffset);
+          if (window.ResizeObserver) {
+            new ResizeObserver(updateNavOffset).observe(navigation);
+          }
+        }
         var heading = document.getElementById('news');
         var list = heading && heading.nextElementSibling;
         if (list && list.tagName === 'UL' && list.children.length > 5) {
