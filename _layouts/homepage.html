@@ -34,8 +34,83 @@
     <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
     {% endif %}
 
+
+    <style>
+      :root {
+        --page-line: #dfe5ea;
+        --page-accent: #164c74;
+        --page-soft: #f0f5f7;
+        --page-surface: #fff;
+        --page-muted: #5c6973;
+      }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; padding: 40px 28px; line-height: 1.65; font-size: 16px; }
+      div.wrapper { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; width: 100%; max-width: 1120px; margin: 0 auto; }
+      .wrapper > header { position: static; float: none; width: auto; padding: 18px 0 0; text-align: center; }
+      .wrapper > header .image.avatar { display: block; width: 144px; margin: 0 auto 18px; }
+      .wrapper > header .image.avatar img { display: block; width: 144px; height: 144px; object-fit: cover; padding: 0; border-radius: 50%; }
+      .wrapper > header h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+      .profile-details { line-height: 1.55; overflow-wrap: anywhere; }
+      .social-icons { margin: 14px 0 0; }
+      .wrapper > section { float: none; width: auto; min-width: 0; padding: 0 0 35px; margin: 0; border: 0; }
+      .wrapper > footer { display: none; }
+      .page-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; border-bottom: 1px solid var(--page-line); padding: 8px 0 13px; margin-bottom: 26px; font-size: 15px; }
+      .page-nav a { color: var(--page-accent); font-weight: 600; }
+      .page-nav a:hover, .page-nav a:focus-visible { text-decoration: underline; }
+      .wrapper > section h2 { font-size: 25px; line-height: 1.3; margin: 30px 0 13px; scroll-margin-top: 24px; }
+      .wrapper > section h2:first-of-type { margin-top: 0; }
+      .wrapper > section p { margin: 0 0 16px; }
+      .wrapper > section ul { padding-left: 22px; margin: 0 0 18px; }
+      .wrapper > section li { margin: 0 0 7px; }
+      .recruitment { border-left: 3px solid var(--page-accent); background: var(--page-soft); border-radius: 5px; padding: 14px 18px; margin: 18px 0 26px; }
+      .recruitment > strong { color: var(--page-accent); font-weight: 600; }
+      .wrapper > section .recruitment p { margin: 5px 0 0; }
+      .news-toggle { font: inherit; font-size: 14px; font-weight: 600; color: var(--page-accent); border: 1px solid var(--page-line); background: var(--page-surface); border-radius: 5px; padding: 6px 12px; cursor: pointer; margin: -4px 0 8px; }
+      #news + ul li[hidden] { display: none; }
+      .wrapper > section h3 { font-size: 18px; line-height: 1.4; margin: 21px 0 10px; }
+      .pub-list { border-top: 1px solid var(--page-line); }
+      .publication { padding: 13px 0; border-bottom: 1px solid var(--page-line); }
+      .pub-title { font-size: 1.03em; font-weight: 600; line-height: 1.45; margin-bottom: 3px; overflow-wrap: anywhere; }
+      .pub-authors { font-size: 0.94em; line-height: 1.55; }
+      .pub-authors strong { font-weight: 700; }
+      .pub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; font-size: 0.89em; color: var(--page-muted); margin-top: 5px; }
+      .venue { display: inline-block; white-space: nowrap; border: 1px solid var(--page-line); border-radius: 4px; padding: 1px 6px; font: 600 11px/1.6 system-ui, sans-serif; color: var(--page-muted); }
+      .venue-featured { color: var(--page-accent); border-color: var(--page-accent); background: var(--page-soft); }
+      .pub-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+      .pub-links a { display: inline-block; border: 1px solid var(--page-line); border-radius: 4px; padding: 2px 9px; color: var(--page-accent); font: 500 12px/1.5 system-ui, sans-serif; }
+      .pub-links a:hover, .news-toggle:hover { background: var(--page-soft); border-color: var(--page-accent); }
+      .back-to-top { position: fixed; bottom: 24px; right: 24px; z-index: 10; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--page-line); border-radius: 50%; background: var(--page-surface); color: var(--page-accent); font: 22px/1 system-ui, sans-serif; box-shadow: 0 2px 10px #0001; }
+      .back-to-top[hidden] { display: none; }
+      .back-to-top:hover { background: var(--page-soft); }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--page-accent); outline-offset: 3px; }
+      {% if site.auto_dark_mode %}
+      @media (prefers-color-scheme: dark) {
+        :root { --page-line: #3b4450; --page-accent: #8fc8f0; --page-soft: #2a3542; --page-surface: #20212b; --page-muted: #b9c3cf; }
+      }
+      {% endif %}
+      @media screen and (max-width: 900px) {
+        body { padding: 26px 22px; font-size: 16px; }
+        div.wrapper { grid-template-columns: 1fr; gap: 24px; max-width: 740px; }
+        .wrapper > header { padding: 0; }
+        .wrapper > header .image.avatar, .wrapper > header .image.avatar img { width: 120px; height: 120px; }
+        .wrapper > header .image.avatar { margin-bottom: 12px; }
+        .wrapper > header h1 { font-size: 28px; }
+        .page-nav { justify-content: center; border-top: 1px solid var(--page-line); padding: 12px 0; margin-bottom: 22px; gap: 8px 16px; }
+      }
+      @media screen and (max-width: 480px) {
+        body { padding: 23px 18px; font-size: 15px; line-height: 1.7; }
+        div.wrapper { gap: 20px; }
+        .wrapper > section h2 { font-size: 23px; }
+        .page-nav { font-size: 14px; gap: 7px 13px; }
+        .publication { padding: 12px 0; }
+        .recruitment { padding: 12px 14px; }
+        .back-to-top { bottom: 16px; right: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      @media print { div.wrapper { display: block; } .back-to-top, .page-nav, .news-toggle { display: none; } #news + ul li[hidden] { display: list-item; } }
+    </style>
   </head>
-  <body>
+  <body id="top">
     <div class="wrapper">
       <header>
         
@@ -45,6 +120,7 @@
 
         <h1>{{ site.title }}</h1>
 
+        <div class="profile-details">
         {% if site.position %}
         <position style="font-size:1.10rem;">{{ site.position }}</position>
         <br>
@@ -57,8 +133,7 @@
         <email>{{ site.email }}</email>
         {% endif %}
 
-        <br>
-        <br>
+        </div>
         <div class="social-icons">
         {% if site.google_scholar %}
         <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
@@ -90,10 +165,20 @@
         </a>
         {% endif %}
         </div>
-        <br>
 
       </header>
       <section>
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="#about-me">About</a>
+        <a href="#research-interests">Research</a>
+        <a href="#news">News</a>
+        <a href="#selected-publications">Publications</a>
+        <a href="#awards">Awards</a>
+        <a href="#education">Education</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#services">Services</a>
+      </nav>
+
 
       {{ content }}
 
@@ -108,6 +193,38 @@
         
       </footer>
     </div>
+
+    <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top" hidden>↑</a>
+    <script>
+      (function () {
+        var heading = document.getElementById('news');
+        var list = heading && heading.nextElementSibling;
+        if (list && list.tagName === 'UL' && list.children.length > 5) {
+          var older = Array.prototype.slice.call(list.children, 5);
+          list.id = 'news-list';
+          var toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'news-toggle';
+          toggle.setAttribute('aria-controls', list.id);
+          function setExpanded(expanded) {
+            older.forEach(function (item) { item.hidden = !expanded; });
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.textContent = expanded ? 'Show less' : 'Show all news (' + list.children.length + ')';
+          }
+          toggle.addEventListener('click', function () {
+            setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+          });
+          list.insertAdjacentElement('afterend', toggle);
+          setExpanded(false);
+        }
+        var topLink = document.querySelector('.back-to-top');
+        function updateTopLink() {
+          topLink.hidden = window.scrollY < 400;
+        }
+        window.addEventListener('scroll', updateTopLink, { passive: true });
+        updateTopLink();
+      })();
+    </script>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
     {% if site.google_analytics %}
     <script>
